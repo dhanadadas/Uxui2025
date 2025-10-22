@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -12,15 +13,27 @@ const tools = [
     category: "Data",
     status: "Active",
     features: ["Validation", "Minify", "Prettify"],
+    url: "/tools/json-formatter",
   },
   {
-    id: "code-editor",
-    name: "Code Editor",
-    description: "Online code editor with syntax highlighting for multiple programming languages.",
+    id: "base64",
+    name: "Base64 Encoder/Decoder",
+    description: "Encode text to Base64 or decode Base64 back to text. Fast and secure.",
     icon: Code,
-    category: "Development",
+    category: "Utilities",
     status: "Active",
-    features: ["Multi-language", "Auto-complete", "Themes"],
+    features: ["Encode", "Decode", "Copy"],
+    url: "/tools/base64",
+  },
+  {
+    id: "hash-generator",
+    name: "Hash Generator",
+    description: "Generate cryptographic hashes and checksums for data integrity verification.",
+    icon: Lock,
+    category: "Security",
+    status: "Active",
+    features: ["SHA-1", "SHA-256", "SHA-512"],
+    url: "/tools/hash-generator",
   },
   {
     id: "api-tester",
@@ -28,8 +41,9 @@ const tools = [
     description: "Test RESTful APIs with support for all HTTP methods and authentication.",
     icon: Terminal,
     category: "API",
-    status: "Active",
+    status: "Coming Soon",
     features: ["REST", "Auth", "History"],
+    url: "#",
   },
   {
     id: "image-optimizer",
@@ -39,24 +53,17 @@ const tools = [
     category: "Media",
     status: "Coming Soon",
     features: ["Resize", "Compress", "Convert"],
+    url: "#",
   },
   {
-    id: "hash-generator",
-    name: "Hash Generator",
-    description: "Generate cryptographic hashes and checksums for data integrity verification.",
-    icon: Lock,
-    category: "Security",
-    status: "Active",
-    features: ["MD5", "SHA-256", "SHA-512"],
-  },
-  {
-    id: "dev-tools",
-    name: "Developer Utils",
-    description: "Collection of essential developer utilities for everyday tasks.",
-    icon: Wrench,
-    category: "Utilities",
-    status: "Active",
-    features: ["Base64", "URL Encode", "UUID"],
+    id: "code-editor",
+    name: "Code Editor",
+    description: "Online code editor with syntax highlighting for multiple programming languages.",
+    icon: Code,
+    category: "Development",
+    status: "Coming Soon",
+    features: ["Multi-language", "Auto-complete", "Themes"],
+    url: "#",
   },
 ];
 
@@ -123,20 +130,18 @@ export default function ToolsPage() {
                 </div>
               </CardContent>
               <CardFooter>
-                <Button
-                  variant={tool.status === "Active" ? "default" : "secondary"}
-                  className="w-full"
-                  disabled={tool.status !== "Active"}
-                >
-                  {tool.status === "Active" ? (
-                    <>
+                {tool.status === "Active" ? (
+                  <Link href={tool.url} className="w-full">
+                    <Button className="w-full">
                       Open Tool
                       <ArrowUpRight className="ml-2 h-4 w-4" />
-                    </>
-                  ) : (
-                    "Coming Soon"
-                  )}
-                </Button>
+                    </Button>
+                  </Link>
+                ) : (
+                  <Button variant="secondary" className="w-full" disabled>
+                    Coming Soon
+                  </Button>
+                )}
               </CardFooter>
             </Card>
           );
